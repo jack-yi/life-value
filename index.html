@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生命方格 - 人生可视化</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <header>
+                <h1>生命方格</h1>
+                <p class="subtitle">每个方格代表一周，灰色代表已经度过的时光</p>
+                <div class="progress-display">
+                    <div class="progress-ring">
+                        <svg width="60" height="60">
+                            <circle class="progress-ring-bg" cx="30" cy="30" r="25" />
+                            <circle class="progress-ring-fill" cx="30" cy="30" r="25" />
+                        </svg>
+                        <div class="progress-text">
+                            <span id="progressPercent">0</span>
+                            <span class="progress-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="controls">
+                <div class="controls-header">
+                    <div class="input-group">
+                        <label for="birthDate">出生日期：</label>
+                        <input type="date" id="birthDate" placeholder="选择您的出生日期">
+                    </div>
+                    <button class="toggle-stats" id="toggleStats" aria-expanded="false">
+                        <span class="toggle-icon">▼</span>
+                    </button>
+                </div>
+                <div class="stats-wrapper" id="statsWrapper">
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">已度过：</span>
+                            <span id="weeksLived" class="stat-value">0</span>
+                            <span class="stat-unit">周</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">剩余：</span>
+                            <span id="weeksRemaining" class="stat-value">4160</span>
+                            <span class="stat-unit">周</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">进度：</span>
+                            <span id="lifeProgress" class="stat-value">0</span>
+                            <span class="stat-unit">%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box lived"></div>
+                    <span>已度过</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box remaining"></div>
+                    <span>未来</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <div class="life-grid-wrapper">
+                <div class="life-grid" id="lifeGrid">
+                    <!-- 方格将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
